@@ -4,153 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paisa Simplified Budget Planner</title>
-<meta name="claude:search" content="A free monthly budget planner from Paisa Simplified. Enter your monthly income and spending by category; it shows what is left, your savings rate, a 50-30-20 check and your yearly savings. Green and gold money-tips style, made for phones, with simple Telugu-English labels.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A free, simple 50-30-20 budget calculator from Paisa Simplified. Type or tap your monthly income to see how much to spend on needs, wants and savings, then move six sliders to check your real spending and see how much you can save a month and a year. Green and gold, made for phones, Telugu-English labels.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#0f241d);--card:light-dark(#fff,#16332a);--ink:light-dark(#0f2a21,#f1ede4);--soft:light-dark(#5b6b64,#b7c2bb);--green:light-dark(#14503c,#7fd1a8);--gold:#e8b84a;--red:light-dark(#c0392b,#ff8a7a);--line:light-dark(#e6dfd0,#264a3d)}
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#0f241d);--card:light-dark(#fff,#16332a);--ink:light-dark(#0f2a21,#f1ede4);--soft:light-dark(#5b6b64,#b7c2bb);--green:light-dark(#14503c,#7fd1a8);--gold:#e8b84a;--blue:#4f8fd6;--red:light-dark(#c0392b,#ff8a7a);--line:light-dark(#e6dfd0,#264a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:0 16px 48px}
-h1,h2{line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+h1,h2{line-height:1.1;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{background:#0f2a21;color:#f6f1e6;padding:28px 16px 30px}
-.top div{max-width:760px;margin:0 auto}
-.top b{color:var(--gold);font-size:14px;font-weight:600}
-.top h1{font-size:clamp(32px,7vw,48px);font-weight:800;margin:6px 0 8px}
-.top p{margin:0;color:#cfd8d2;max-width:60ch}
+header{background:#0f2a21;color:#f6f1e6;padding:24px 16px 44px;text-align:center}
+header b{color:var(--gold);font-size:14px}
+header h1{font-size:clamp(28px,8vw,40px);font-weight:800;margin:6px 0 4px}
+header p{margin:0;color:#cfd8d2;font-size:16px}
 </style>
-<header class="top"><div>
-<b>Paisa Simplified · Free tool</b>
-<h1>Mee monthly budget, 2 minutes lo</h1>
-<p>Fill your income and spends. You'll see what's left, your savings rate and how much you save in a year.</p>
-</div></header>
+<header><b>Paisa Simplified · Free tool</b><h1>Mee budget, 1 minute lo</h1><p>50-30-20 rule · simple ga</p></header>
 
 <main>
 <style>
-.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:-18px 0 18px;position:relative;box-shadow:0 8px 24px #0000001a}
-.res .big{font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1}
-.res .lbl{color:var(--soft);font-size:14px}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.row div{background:var(--bg);border-radius:12px;padding:10px}
-.row strong{display:block;font-size:20px}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:6px}.row div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}.row strong{font-size:19px}}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--line)}
-.bar i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
-#tip{margin:14px 0 0;padding:12px;border-radius:12px;background:light-dark(#fff6df,#2a2a16);font-size:15px}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:12px}
+.step i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0f2a21;font-size:16px;flex:none}
+#s1{margin-top:-28px;box-shadow:0 10px 28px #0000001f}
+.money{display:flex;align-items:center;border:2px solid var(--green);border-radius:14px;padding:4px 14px;background:var(--bg)}
+.money span{font-size:28px;font-weight:800;color:var(--green)}
+.money input{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:32px;line-height:1.2;width:100%;padding:8px 6px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font-family:inherit;font-weight:600;font-size:16px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:focus-visible,.money:focus-within,input[type=range]:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
-<section class="res" aria-live="polite">
-<div class="lbl">Left after all spends (per month)</div>
-<div class="big" id="left">₹0</div>
-<div class="row">
-<div><span class="lbl">Savings rate</span><strong id="rate">0%</strong></div>
-<div><span class="lbl">Saved in 1 year</span><strong id="year">₹0</strong></div>
-<div><span class="lbl">Total spends</span><strong id="spent">₹0</strong></div>
-</div>
-<div class="bar" id="bar"></div>
-<div class="legend"><span style="--c:#14503c">Needs</span><span style="--c:#e8b84a">Wants</span><span style="--c:#4f8fd6">Savings / invest</span><span style="--c:#c0392b">Over budget</span></div>
-<p id="tip"></p>
+<section class="card" id="s1">
+<div class="step"><i>1</i>Mee monthly income entha?</div>
+<label class="money" for="inc"><span>₹</span><input id="inc" inputmode="numeric" placeholder="0" aria-label="Monthly income in rupees"></label>
+<div class="chips" id="chips"></div>
 </section>
 
 <style>
-fieldset{border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;margin:0 0 14px;background:var(--card)}
-legend{font-weight:800;font-size:18px;padding:0 6px}
-legend small{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
-legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0f2a21;font-size:15px;margin-right:8px}
-#sticky{position:fixed;left:0;right:0;bottom:0;background:#0f2a21;color:#f6f1e6;display:flex;justify-content:space-around;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-size:14px;z-index:5;transform:translateY(110%);transition:transform .2s}
-#sticky.on{transform:none}#sticky strong{display:block;font-size:18px;color:var(--gold)}
-main{padding-bottom:90px}
-label{display:grid;grid-template-columns:minmax(0,1fr) minmax(6.5em,8.5em);align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-label:last-child{border:0}
-label span small{display:block;color:var(--soft);font-size:13px}
-input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right;min-height:44px}
-input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.plan{display:grid;gap:10px}
+.plan div{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;color:#fff;font-size:16px}
+.plan strong{font-size:24px}
+.plan small{display:block;opacity:.85;font-size:13px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
 </style>
-<form id="f" autocomplete="off"></form>
+<section class="card" id="s2" hidden>
+<div class="step"><i>✓</i>Mee plan (50-30-20)</div>
+<div class="plan" id="plan"></div>
+<p class="note">Salary vachina roju ne Savings amount pakkana pettandi. Migathadi kharchu cheyandi.</p>
+</section>
 
 <style>
-.act{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
-button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer}
-.p{background:var(--green);color:light-dark(#fff,#0f241d)}
-.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
-#msg{color:var(--green);align-self:center;font-size:14px}
+.sl{padding:10px 0;border-bottom:1px solid var(--line)}
+.sl:last-child{border:0}
+.sl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sl b{font-weight:600}
+.sl output{font-weight:800;font-size:19px;color:var(--green)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
 </style>
-<div class="act"><button class="p" id="copy" type="button">Copy my summary</button><button class="s" id="sample" type="button">Try sample numbers</button><button class="s" id="clear" type="button">Clear all</button><span id="msg"></span></div>
+<section class="card" id="s3" hidden>
+<div class="step"><i>2</i>Mee real kharchu (slide cheyandi)</div>
+<div id="sliders"></div>
+</section>
 
 <style>
-.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.rule h2{font-size:24px;margin-bottom:8px}
-.rule ol{margin:0;padding-left:20px}
-.rule li{margin:4px 0}
-.foot{color:var(--soft);font-size:13px;margin-top:18px}
+.res{background:#0f2a21;color:#f6f1e6;text-align:center}
+.res .l{font-size:16px;color:#cfd8d2}
+.res .big{font-size:clamp(40px,12vw,60px);font-weight:800;line-height:1.05;color:var(--gold);margin:4px 0}
+.res .yr{font-size:18px}
+.res .yr b{color:var(--gold)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 6px;background:#264a3d}
+.bar i{display:block;height:100%}
+.leg{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:13px;color:#cfd8d2}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+#tip{background:#1d3b31;border-radius:14px;padding:12px 14px;margin:14px 0 0;text-align:left;font-size:16px}
+.btn{font-family:inherit;font-weight:600;font-size:16px;min-height:48px;padding:10px 18px;border-radius:14px;border:0;cursor:pointer}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.acts .p{background:var(--gold);color:#0f2a21}.acts .s{background:transparent;color:#f6f1e6;border:1px solid #3c6153}
+#msg{display:block;font-size:14px;color:var(--gold);margin-top:8px;min-height:1em}
+</style>
+<section class="card res" id="s4" hidden aria-live="polite">
+<div class="l" id="resl">Meeru nelaki save cheyagaligedi</div>
+<div class="big" id="save">₹0</div>
+<div class="yr">Year ki = <b id="year">₹0</b></div>
+<div class="bar" id="bar"></div>
+<div class="leg"><span style="--c:#2e7d5b">Needs</span><span style="--c:#e8b84a">Wants</span><span style="--c:#4f8fd6">Save</span></div>
+<p id="tip"></p>
+<div class="acts"><button class="btn p" id="copy" type="button">Copy my plan</button><button class="btn s" id="reset" type="button">Start again</button></div>
+<span id="msg"></span>
+</section>
+
+<style>
+.foot{color:var(--soft);font-size:13px;text-align:center}
 .foot a{color:var(--green)}
 </style>
-<section class="rule">
-<h2>Simple 50-30-20 rule</h2>
-<ol>
-<li><b>50% Needs:</b> rent, groceries, bills, travel, EMIs, family support.</li>
-<li><b>30% Wants:</b> eating out, shopping, OTT, trips.</li>
-<li><b>20% Savings first:</b> move it the day salary or pocket money comes: emergency fund, then SIP / RD.</li>
-</ol>
-</section>
-<div id="sticky" aria-hidden="true"><div>Left / month<strong id="sl">₹0</strong></div><div>Savings rate<strong id="sr">0%</strong></div><div>Saved / year<strong id="sy">₹0</strong></div></div>
-<p class="foot">Made by <a href="https://www.instagram.com/pais_asimplified/">@pais_asimplified</a> · Daily 7 PM Telugu money tips. Your numbers stay only in this browser. Educational tool, not financial advice.</p>
+<p class="foot">Made by <a href="https://www.instagram.com/pais_asimplified/">@pais_asimplified</a> · Daily 7 PM Telugu money tips<br>Mee numbers mee phone lo ne untayi. Educational tool, not financial advice.</p>
 </main>
 
 <script>
 {
-const G=[
- {t:"Income",s:"monthly",k:"inc",items:[["salary","Salary / pocket money","in-hand"],["other","Other income","freelance, rent, tuition"]]},
- {t:"Needs",s:"must pay",k:"need",items:[["rent","Rent / hostel"],["food","Groceries & home food"],["bills","Electricity, phone, internet"],["travel","Petrol / bus / metro"],["emi","Loan EMIs & card bill"],["school","Kids' school / college fees","monthly share"],["family","Sent to family / parents' medicines"]]},
- {t:"Wants",s:"can control",k:"want",items:[["eat","Eating out & delivery"],["shop","Shopping"],["ott","OTT & subscriptions"],["fun","Movies, trips, gifts"]]},
- {t:"Savings / invest",s:"pay yourself first",k:"save",items:[["ef","Emergency fund"],["sip","SIP / RD / PPF"],["fest","Festival & wedding fund","Sankranti, Diwali, pellillu"],["chit","Chit / gold scheme"],["ins","Insurance premium","monthly share"]]}
-];
-const KEY="ps_budget_v1",f=document.getElementById("f"),$=id=>document.getElementById(id);
-const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-f.innerHTML=G.map((g,n)=>`<fieldset><legend><b>${n+1}</b>${g.t}<small>${g.s}</small></legend>${g.items.map(([id,l,h])=>`<label><span>${l}${h?`<small>${h}</small>`:""}</span><input id="${id}" inputmode="numeric" placeholder="0" aria-label="${l} in rupees"></label>`).join("")}</fieldset>`).join("");
-const val=id=>Math.max(0,parseFloat(($(id).value||"").replace(/[^0-9.]/g,""))||0);
-const sum=k=>G.find(g=>g.k==k).items.reduce((a,[id])=>a+val(id),0);
+const $=id=>document.getElementById(id),inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const KEY="ps_budget_v2";
+const S=[["rent","🏠 Rent / hostel","need"],["food","🍚 Food & groceries","need"],["bills","💡 Bills, phone & travel","need"],["emi","🏦 Loan EMIs / card bill","need"],["family","👨‍👩‍👧 Family / medicines","need"],["fun","🛍️ Eating out, shopping, fun","want"]];
+$("chips").innerHTML=[10000,20000,30000,50000,75000].map(v=>`<button type="button" data-v="${v}">₹${v/1000}K</button>`).join("");
+$("sliders").innerHTML=S.map(([id,l])=>`<div class="sl"><div><b>${l}</b><output id="${id}o">₹0</output></div><input type="range" id="${id}" min="0" max="50000" step="500" value="0" aria-label="${l}"></div>`).join("");
+const income=()=>Math.max(0,parseFloat(($("inc").value||"").replace(/[^0-9.]/g,""))||0);
 function draw(){
- const inc=sum("inc"),need=sum("need"),want=sum("want"),save=sum("save"),spent=need+want,left=inc-spent-save;
- $("left").textContent=(left<0?"−":"")+inr(Math.abs(left));
- $("left").style.color=left<0?"var(--red)":"var(--green)";
- const totalSave=save+Math.max(0,left),rate=inc?totalSave/inc*100:0;
- $("rate").textContent=Math.round(rate)+"%";
- $("year").textContent=inr(totalSave*12);
- $("spent").textContent=inr(spent);
- const base=Math.max(inc,spent+save)||1,over=Math.max(0,spent+save-inc);
- $("bar").innerHTML=[[need,"#14503c"],[want,"#e8b84a"],[save+Math.max(0,left),"#4f8fd6"],[over,"#c0392b"]].map(([v,c])=>`<i style="width:${v/base*100}%;background:${c}"></i>`).join("");
- let tip="Step 1: type your monthly income (salary or pocket money).";
- if(inc&&!(spent+save)){tip="Good! Now fill your spends in steps 2, 3 and 4 below 👇";$("rate").textContent="–";$("year").textContent="–"}
- else if(inc){
-  if(left<0)tip=`You're spending ${inr(-left)} more than you earn. Cut Wants first: eating out and shopping are usually the fastest fix.`;
-  else if(rate<10)tip=`Savings only ${Math.round(rate)}%. Try saving 10% first: ${inr(inc*.1)} the day money comes.`;
-  else if(rate<20)tip=`Good start! Push to 20% (${inr(inc*.2)}/month) = ${inr(inc*.2*12)} a year.`;
-  else tip=`Super! You save ${Math.round(rate)}%. Build 6 months of Needs (${inr(need*6)}) as emergency fund, then invest the rest regularly.`;
-  if(want>inc*.3&&left>=0)tip+=` Wants are ${Math.round(want/inc*100)}% of income (rule: 30%).`;
+ const inc=income(),show=inc>0;
+ ["s2","s3","s4"].forEach(id=>$(id).hidden=!show);
+ if(!show){save();return}
+ $("plan").innerHTML=[["Needs",.5,"#2e7d5b","rent, food, bills, EMIs"],["Wants",.3,"#b8861d","eating out, shopping, fun"],["Save",.2,"#3b78bf","emergency fund, SIP / RD"]].map(([n,p,c,h])=>`<div style="background:${c}"><span>${n} · ${p*100}%<small>${h}</small></span><strong>${inc?inr(inc*p):"₹0"}</strong></div>`).join("");
+ let need=0,want=0,any=0;
+ for(const [id,,k] of S){const el=$(id);el.max=Math.max(5000,Math.ceil(inc/500)*500);const v=+el.value;$(id+"o").textContent=inr(v);any+=v;k=="need"?need+=v:want+=v}
+ const left=inc-need-want;
+ if(!any){$("resl").textContent="Plan prakaram nelaki save cheyandi";$("save").textContent=inr(inc*.2);$("year").textContent=inr(inc*.2*12);$("tip").textContent="👆 Step 2 lo mee real kharchu slide cheyandi — meeru nijanga entha save cheyagalaro choodandi.";}
+ else{
+  $("resl").textContent=left<0?"Mee kharchu income kanna ekkuva!":"Meeru nelaki save cheyagaligedi";
+  $("save").textContent=(left<0?"−":"")+inr(Math.abs(left));$("save").style.color=left<0?"var(--red)":"var(--gold)";
+  $("year").textContent=left>0?inr(left*12):"₹0";
+  const r=left/inc;
+  $("tip").textContent=left<0?`Nelaki ${inr(-left)} ekkuva kharchu. Mundu Wants (eating out, shopping) taggistey easy.`
+   :r<.1?`Only ${Math.round(r*100)}%. Target 10% — ${inr(inc*.1)} salary vachina roju ne pakkana pettandi.`
+   :r<.2?`Good! ${Math.round(r*100)}% save. 20% (${inr(inc*.2)}) ki penchandi = ${inr(inc*.2*12)} a year.`
+   :`Super! ${Math.round(r*100)}% save. Mundu 6 months kharchu (${inr((need)*6)}) emergency fund, tarvata SIP.`;
  }
- $("tip").textContent=tip;
- $("sl").textContent=$("left").textContent;$("sr").textContent=$("rate").textContent;$("sy").textContent=$("year").textContent;
- try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries([...f.querySelectorAll("input")].map(i=>[i.id,i.value]))))}catch(e){}
+ const base=Math.max(inc,need+want)||1,sv=any?Math.max(0,left):inc*.2,nd=any?need:inc*.5,wt=any?want:inc*.3;
+ $("bar").innerHTML=[[nd,"#2e7d5b"],[wt,"#e8b84a"],[sv,"#4f8fd6"]].map(([v,c])=>`<i style="width:${v/base*100}%;background:${c}"></i>`).join("");
+ save();
 }
-try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k in d)if($(k))$(k).value=d[k]}catch(e){}
-f.addEventListener("input",draw);
-$("sample").onclick=()=>{const s={salary:30000,rent:7000,food:5000,bills:1500,travel:2000,emi:0,family:3000,eat:3000,shop:2000,ott:500,fun:1500,ef:1500,sip:2000,ins:0,other:0,school:0,fest:500,chit:0};for(const k in s)$(k).value=s[k]||"";draw()};
-$("clear").onclick=()=>{f.querySelectorAll("input").forEach(i=>i.value="");draw()};
-$("copy").onclick=async()=>{
- const inc=sum("inc"),t=`My monthly budget (Paisa Simplified planner)\nIncome: ${inr(inc)}\nNeeds: ${inr(sum("need"))}\nWants: ${inr(sum("want"))}\nSavings: ${inr(sum("save"))}\nLeft: ${$("left").textContent}\nSavings rate: ${$("rate").textContent} → ${$("year").textContent} a year`;
- try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied!"}catch(e){$("msg").textContent="Copy not allowed here, take a screenshot."}
-};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({inc:$("inc").value,...Object.fromEntries(S.map(([id])=>[id,$(id).value]))}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.inc)$("inc").value=d.inc;for(const [id] of S)if(d[id])$(id).value=d[id]}catch(e){}
+$("inc").addEventListener("input",draw);
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("inc").value=b.dataset.v;draw()}});
+$("sliders").addEventListener("input",draw);
+$("reset").onclick=()=>{$("inc").value="";S.forEach(([id])=>$(id).value=0);$("msg").textContent="";draw();window.scrollTo({top:0,behavior:"smooth"})};
+$("copy").onclick=async()=>{const inc=income();const t=`My budget plan (Paisa Simplified)\nIncome: ${inr(inc)}\nNeeds 50%: ${inr(inc*.5)}\nWants 30%: ${inr(inc*.3)}\nSave 20%: ${inr(inc*.2)}\n${$("resl").textContent}: ${$("save").textContent} → ${$("year").textContent} a year\nTry it: paisasimplified.github.io`;try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied! WhatsApp lo share cheyandi 👍"}catch(e){$("msg").textContent="Screenshot teesukondi 📸"}};
 draw();
-const res=document.querySelector(".res"),st=$("sticky");
-if("IntersectionObserver" in window){const io=new IntersectionObserver(e=>st.classList.toggle("on",!e[0].isIntersecting));io.observe(res)}
 }
 </script>
 </body>
