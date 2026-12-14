@@ -39,6 +39,7 @@ h1,h2{line-height:1.08;margin:0}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .row div{background:var(--bg);border-radius:12px;padding:10px}
 .row strong{display:block;font-size:20px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:6px}.row div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}.row strong{font-size:19px}}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--line)}
 .bar i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
@@ -62,7 +63,11 @@ h1,h2{line-height:1.08;margin:0}
 fieldset{border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;margin:0 0 14px;background:var(--card)}
 legend{font-weight:800;font-size:18px;padding:0 6px}
 legend small{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
-label{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0f2a21;font-size:15px;margin-right:8px}
+#sticky{position:fixed;left:0;right:0;bottom:0;background:#0f2a21;color:#f6f1e6;display:flex;justify-content:space-around;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-size:14px;z-index:5;transform:translateY(110%);transition:transform .2s}
+#sticky.on{transform:none}#sticky strong{display:block;font-size:18px;color:var(--gold)}
+main{padding-bottom:90px}
+label{display:grid;grid-template-columns:minmax(0,1fr) minmax(6.5em,8.5em);align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 label:last-child{border:0}
 label span small{display:block;color:var(--soft);font-size:13px}
 input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right;min-height:44px}
@@ -95,6 +100,7 @@ button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-rad
 <li><b>20% Savings first:</b> move it the day salary or pocket money comes: emergency fund, then SIP / RD.</li>
 </ol>
 </section>
+<div id="sticky" aria-hidden="true"><div>Left / month<strong id="sl">₹0</strong></div><div>Savings rate<strong id="sr">0%</strong></div><div>Saved / year<strong id="sy">₹0</strong></div></div>
 <p class="foot">Made by <a href="https://www.instagram.com/pais_asimplified/">@pais_asimplified</a> · Daily 7 PM Telugu money tips. Your numbers stay only in this browser. Educational tool, not financial advice.</p>
 </main>
 
@@ -108,7 +114,7 @@ const G=[
 ];
 const KEY="ps_budget_v1",f=document.getElementById("f"),$=id=>document.getElementById(id);
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-f.innerHTML=G.map(g=>`<fieldset><legend>${g.t}<small>${g.s}</small></legend>${g.items.map(([id,l,h])=>`<label><span>${l}${h?`<small>${h}</small>`:""}</span><input id="${id}" inputmode="numeric" placeholder="0" aria-label="${l} in rupees"></label>`).join("")}</fieldset>`).join("");
+f.innerHTML=G.map((g,n)=>`<fieldset><legend><b>${n+1}</b>${g.t}<small>${g.s}</small></legend>${g.items.map(([id,l,h])=>`<label><span>${l}${h?`<small>${h}</small>`:""}</span><input id="${id}" inputmode="numeric" placeholder="0" aria-label="${l} in rupees"></label>`).join("")}</fieldset>`).join("");
 const val=id=>Math.max(0,parseFloat(($(id).value||"").replace(/[^0-9.]/g,""))||0);
 const sum=k=>G.find(g=>g.k==k).items.reduce((a,[id])=>a+val(id),0);
 function draw(){
@@ -121,8 +127,9 @@ function draw(){
  $("spent").textContent=inr(spent);
  const base=Math.max(inc,spent+save)||1,over=Math.max(0,spent+save-inc);
  $("bar").innerHTML=[[need,"#14503c"],[want,"#e8b84a"],[save+Math.max(0,left),"#4f8fd6"],[over,"#c0392b"]].map(([v,c])=>`<i style="width:${v/base*100}%;background:${c}"></i>`).join("");
- let tip="Start by typing your monthly income.";
- if(inc){
+ let tip="Step 1: type your monthly income (salary or pocket money).";
+ if(inc&&!(spent+save)){tip="Good! Now fill your spends in steps 2, 3 and 4 below 👇";$("rate").textContent="–";$("year").textContent="–"}
+ else if(inc){
   if(left<0)tip=`You're spending ${inr(-left)} more than you earn. Cut Wants first: eating out and shopping are usually the fastest fix.`;
   else if(rate<10)tip=`Savings only ${Math.round(rate)}%. Try saving 10% first: ${inr(inc*.1)} the day money comes.`;
   else if(rate<20)tip=`Good start! Push to 20% (${inr(inc*.2)}/month) = ${inr(inc*.2*12)} a year.`;
@@ -130,6 +137,7 @@ function draw(){
   if(want>inc*.3&&left>=0)tip+=` Wants are ${Math.round(want/inc*100)}% of income (rule: 30%).`;
  }
  $("tip").textContent=tip;
+ $("sl").textContent=$("left").textContent;$("sr").textContent=$("rate").textContent;$("sy").textContent=$("year").textContent;
  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries([...f.querySelectorAll("input")].map(i=>[i.id,i.value]))))}catch(e){}
 }
 try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k in d)if($(k))$(k).value=d[k]}catch(e){}
@@ -141,6 +149,8 @@ $("copy").onclick=async()=>{
  try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied!"}catch(e){$("msg").textContent="Copy not allowed here, take a screenshot."}
 };
 draw();
+const res=document.querySelector(".res"),st=$("sticky");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(e=>st.classList.toggle("on",!e[0].isIntersecting));io.observe(res)}
 }
 </script>
 </body>
