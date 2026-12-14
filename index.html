@@ -13,6 +13,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-app
 main{max-width:560px;margin:0 auto;padding:0 16px 40px}
 h1,h2{line-height:1.1;margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
+@media(min-width:900px){
+ header{padding:32px 24px 56px}
+ main{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:24px;align-items:start;padding:0 24px 48px}
+ main>section{grid-column:1}
+ #s4{grid-column:2;grid-row:1 / span 3;position:sticky;top:20px;margin-top:-36px}
+ .foot{grid-column:1 / -1}
+ .plan{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plan div{flex-direction:column;align-items:flex-start;gap:6px}
+ #sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+ .sl:nth-last-child(2){border:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
