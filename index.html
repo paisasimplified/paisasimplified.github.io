@@ -61,11 +61,15 @@ header p{margin:0;color:#cfd8d2;font-size:16px}
 .sl:last-child{border:0}
 .sl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sl b{font-weight:600}
-.sl output{font-weight:800;font-size:19px;color:var(--green)}
+.sl .amt{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);width:8.5em;flex:none}
+.sl .amt span{font-weight:800;color:var(--green)}
+.sl .amt input{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:18px;width:100%;min-height:44px;text-align:right;outline:none}
+.sl .amt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.sl div{align-items:center}
 input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
 </style>
 <section class="card" id="s3" hidden>
-<div class="step"><i>2</i>Mee real kharchu (slide cheyandi)</div>
+<div class="step"><i>2</i>Mee real kharchu (type or slide)</div>
 <div id="sliders"></div>
 </section>
 
@@ -109,7 +113,8 @@ const $=id=>document.getElementById(id),inr=n=>"₹"+Math.round(n).toLocaleStrin
 const KEY="ps_budget_v2";
 const S=[["rent","🏠 Rent / hostel","need"],["food","🍚 Food & groceries","need"],["bills","💡 Bills, phone & travel","need"],["emi","🏦 Loan EMIs / card bill","need"],["family","👨‍👩‍👧 Family / medicines","need"],["fun","🛍️ Eating out, shopping, fun","want"]];
 $("chips").innerHTML=[10000,20000,30000,50000,75000].map(v=>`<button type="button" data-v="${v}">₹${v/1000}K</button>`).join("");
-$("sliders").innerHTML=S.map(([id,l])=>`<div class="sl"><div><b>${l}</b><output id="${id}o">₹0</output></div><input type="range" id="${id}" min="0" max="50000" step="500" value="0" aria-label="${l}"></div>`).join("");
+$("sliders").innerHTML=S.map(([id,l])=>`<div class="sl"><div><b>${l}</b><label class="amt"><span>₹</span><input id="${id}o" inputmode="numeric" placeholder="0" aria-label="${l} amount in rupees"></label></div><input type="range" id="${id}" min="0" max="50000" step="500" value="0" aria-label="${l} slider"></div>`).join("");
+const num=x=>Math.max(0,parseFloat(String(x||"").replace(/[^0-9.]/g,""))||0);
 const income=()=>Math.max(0,parseFloat(($("inc").value||"").replace(/[^0-9.]/g,""))||0);
 function draw(){
  const inc=income(),show=inc>0;
@@ -117,7 +122,7 @@ function draw(){
  if(!show){save();return}
  $("plan").innerHTML=[["Needs",.5,"#2e7d5b","rent, food, bills, EMIs"],["Wants",.3,"#b8861d","eating out, shopping, fun"],["Save",.2,"#3b78bf","emergency fund, SIP / RD"]].map(([n,p,c,h])=>`<div style="background:${c}"><span>${n} · ${p*100}%<small>${h}</small></span><strong>${inc?inr(inc*p):"₹0"}</strong></div>`).join("");
  let need=0,want=0,any=0;
- for(const [id,,k] of S){const el=$(id);el.max=Math.max(5000,Math.ceil(inc/500)*500);const v=+el.value;$(id+"o").textContent=inr(v);any+=v;k=="need"?need+=v:want+=v}
+ for(const [id,,k] of S){const el=$(id),box=$(id+"o"),v=num(box.value);el.max=Math.max(5000,Math.ceil(inc/500)*500,Math.ceil(v/500)*500);if(document.activeElement!==el)el.value=v;any+=v;k=="need"?need+=v:want+=v}
  const left=inc-need-want;
  if(!any){$("resl").textContent="Plan prakaram nelaki save cheyandi";$("save").textContent=inr(inc*.2);$("year").textContent=inr(inc*.2*12);$("tip").textContent="👆 Step 2 lo mee real kharchu slide cheyandi — meeru nijanga entha save cheyagalaro choodandi.";}
  else{
@@ -134,12 +139,12 @@ function draw(){
  $("bar").innerHTML=[[nd,"#2e7d5b"],[wt,"#e8b84a"],[sv,"#4f8fd6"]].map(([v,c])=>`<i style="width:${v/base*100}%;background:${c}"></i>`).join("");
  save();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({inc:$("inc").value,...Object.fromEntries(S.map(([id])=>[id,$(id).value]))}))}catch(e){}}
-try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.inc)$("inc").value=d.inc;for(const [id] of S)if(d[id])$(id).value=d[id]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({inc:$("inc").value,...Object.fromEntries(S.map(([id])=>[id,$(id+"o").value]))}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.inc)$("inc").value=d.inc;for(const [id] of S)if(d[id])$(id+"o").value=d[id]}catch(e){}
 $("inc").addEventListener("input",draw);
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("inc").value=b.dataset.v;draw()}});
-$("sliders").addEventListener("input",draw);
-$("reset").onclick=()=>{$("inc").value="";S.forEach(([id])=>$(id).value=0);$("msg").textContent="";draw();window.scrollTo({top:0,behavior:"smooth"})};
+$("sliders").addEventListener("input",e=>{const t=e.target;if(t.type=="range")$(t.id+"o").value=t.value=="0"?"":t.value;draw()});
+$("reset").onclick=()=>{$("inc").value="";S.forEach(([id])=>{$(id).value=0;$(id+"o").value=""});$("msg").textContent="";draw();window.scrollTo({top:0,behavior:"smooth"})};
 $("copy").onclick=async()=>{const inc=income();const t=`My budget plan (Paisa Simplified)\nIncome: ${inr(inc)}\nNeeds 50%: ${inr(inc*.5)}\nWants 30%: ${inr(inc*.3)}\nSave 20%: ${inr(inc*.2)}\n${$("resl").textContent}: ${$("save").textContent} → ${$("year").textContent} a year\nTry it: paisasimplified.github.io`;try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied! WhatsApp lo share cheyandi 👍"}catch(e){$("msg").textContent="Screenshot teesukondi 📸"}};
 draw();
 }
